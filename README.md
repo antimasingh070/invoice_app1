@@ -1,24 +1,35 @@
-# README
+# 📦 Invoice App
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+# 📦 Invoice App
 
-Things you may want to cover:
+[![RSpec Tests](https://github.com/antimasingh070/invoice_app/actions/workflows/rspec.yml/badge.svg)](https://github.com/antimasingh070/invoice_app/actions)
+[![codecov](https://codecov.io/gh/antimasingh070/invoice_app/branch/main/graph/badge.svg)](https://codecov.io/gh/antimasingh070/invoice_app)
 
-* Ruby version
+A simple Ruby on Rails 7 application that manages **Invoices** and **Payments**.  
+Each invoice can have multiple payments and supports partial payments.  
+All monetary values are stored in **pennies (integer)** internally but displayed in **dollars** for user-facing operations.
 
-* System dependencies
+---
 
-* Configuration
+## 🧠 Key Features
 
-* Database creation
+- Invoices and payments modeled with ActiveRecord associations  
+- Payments can be made via `cash`, `check`, or `charge`  
+- Supports partial and full payments  
+- Validation and error handling for invalid payment methods  
+- Tested using **RSpec**  
+- CI/CD integrated via **GitHub Actions**
 
-* Database initialization
+---
 
-* How to run the test suite
+## ⚙️ Tech Stack
 
-* Services (job queues, cache servers, search engines, etc.)
+| Category | Technology |
+|-----------|-------------|
+| Language | Ruby 3.2 |
+| Framework | Rails 7.x |
+| Database | PostgreSQL |
+| Testing | RSpec |
+| CI/CD | GitHub Actions |
 
-* Deployment instructions
-
-* ...
+---
