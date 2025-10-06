@@ -1,0 +1,21 @@
+require 'rails_helper'
+
+RSpec.describe Invoice, type: :model do
+  describe "#record_payment" do
+    let(:invoice) { Invoice.create(invoice_total: 100.0) }
+
+    it "translates invoice total to cents" do
+      expect(invoice.invoice_total).to eq(10000)
+    end
+
+    it "records a valid payment" do
+      invoice.record_payment(50.0, :cash)
+      expect(invoice.payments.count).to eq(1)
+      expect(invoice.amount_owed).to eq(50.0)
+    end
+
+    it "raises error for invalid payment method" do
+      expect { invoice.record_payment(20.0, :bitcoin) }.to raise_error(ArgumentError)
+    end
+  end
+end
