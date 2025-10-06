@@ -40,6 +40,6 @@ jobs:
           rails db:create db:migrate
           bundle exec rspec
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v5
         with:
           fail_ci_if_error: true
