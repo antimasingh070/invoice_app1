@@ -1,4 +1,4 @@
-name: RSpec CI
+name: RSpec CI with Coverage
 
 on:
   push:
@@ -27,6 +27,7 @@ jobs:
     env:
       RAILS_ENV: test
       DATABASE_URL: postgres://postgres:password@localhost:5432/test_db
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
     steps:
       - uses: actions/checkout@v3
@@ -38,3 +39,7 @@ jobs:
           bundle install
           rails db:create db:migrate
           bundle exec rspec
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v3
+        with:
+          fail_ci_if_error: true
